@@ -1,55 +1,70 @@
-import { useState } from "react";
+import React from "react";
+import {
+  Container,
+  Typography,
+  Card,
+  CardContent,
+  TextField,
+  Button,
+  Grid
+} from "@mui/material";
 
 function App() {
-  const [result, setResult] = useState(null);
-
-  async function getAdvisory() {
-    const payload = {
-      days_after_sowing: 65,
-      ndvi: 0.38,
-      weather: {
-        temperature: 36,
-        humidity: 82,
-        rainfall_7d: 5,
-      },
-    };
-
-    const response = await fetch("http://127.0.0.1:5000/advisory", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await response.json();
-    setResult(data);
-  }
-
   return (
-    <div style={{ padding: "40px", fontFamily: "Arial" }}>
-      <h1>🌾 Crop Advisory Dashboard</h1>
+    <Container maxWidth="md" style={{ marginTop: "40px" }}>
+      <Typography variant="h4" align="center" gutterBottom>
+        🌾 Crop Advisory Dashboard
+      </Typography>
 
-      <button onClick={getAdvisory} style={{ padding: "10px 20px" }}>
-        Get Advisory
-      </button>
+      <Card elevation={4} style={{ padding: "20px", marginTop: "20px" }}>
+        <CardContent>
+          <Grid container spacing={3}>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Days After Sowing"
+                variant="outlined"
+              />
+            </Grid>
 
-      {result && (
-        <div style={{ marginTop: "30px" }}>
-          <h3>Crop Stage: {result.stage}</h3>
-          <h4>Vegetation: {result.vegetation_status}</h4>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Temperature (°C)"
+                variant="outlined"
+              />
+            </Grid>
 
-          <h3>Advisories:</h3>
-          <ul>
-            {result.advisories.map((a, index) => (
-              <li key={index}>
-                <b>{a.category}</b> ({a.severity}) — {a.action}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Humidity (%)"
+                variant="outlined"
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="NDVI Value"
+                variant="outlined"
+              />
+            </Grid>
+
+            <Grid item xs={12}>
+              <Button
+                fullWidth
+                variant="contained"
+                size="large"
+                style={{ backgroundColor: "#2e7d32" }}
+              >
+                Get Advisory
+              </Button>
+            </Grid>
+          </Grid>
+        </CardContent>
+      </Card>
+    </Container>
   );
 }
 
